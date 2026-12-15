@@ -168,10 +168,10 @@
     .more a { color: var(--orange-dark); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
     .more a:hover, .more a:focus-visible { color: var(--forest); }
     .proposal .btn {
-      padding: 0.75rem 2.25rem;
+      padding: 0.9375rem 2.8125rem;   /* 1.25x */
       background: var(--orange);
       border-color: var(--orange);
-      font-size: 1rem;
+      font-size: 1.25rem;
     }
     .proposal .btn:hover, .proposal .btn:focus-visible { background: var(--orange-dark); border-color: var(--orange-dark); }
 
@@ -189,7 +189,7 @@
       box-shadow: 0 30px 70px rgba(14, 30, 22, 0.35);
     }
     dialog[open] { display: flex; flex-direction: column; }
-    dialog::backdrop { background: rgba(31, 58, 46, 0.7); backdrop-filter: blur(4px); }
+    dialog::backdrop { background: rgba(246, 238, 230, 0.72); backdrop-filter: blur(6px); }
     .dialog-head {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.9rem 1rem 0.9rem 1.5rem;
@@ -324,13 +324,54 @@
       .hero + .page { padding-top: clamp(1rem, 3.5vh, 2.25rem); }
       .pieces { flex: none; gap: clamp(1rem, 2vw, 2rem); }
       .piece { min-height: 0; gap: 0.75rem; }
-      .card { flex: none; height: clamp(200px, 40vh, 400px); aspect-ratio: auto; }
+      .card { flex: none; height: clamp(200px, 39vh, 400px); aspect-ratio: auto; }
       .piece > .btn { padding: 0.6rem 1rem; }
       .no-score { padding: 0.6rem 0; }
       .piece > .no-score { border: 1.5px solid transparent; line-height: 1.5; font-size: 0.95rem; }
       .proposal { flex: 1; min-height: 0; justify-content: center; margin-top: clamp(0.75rem, 2vh, 1.5rem); }
     }
     /* ===== end ONE-SCREEN LAYOUT ===== */
+    /* ===== DECORATIONS ===== */
+    /* Card program details: numeral, title, instrumentation */
+    .card-label > span { display: block; }
+    .card-num {
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 0.15rem;
+    }
+    .card-meta {
+      font-family: var(--body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-top: 0.2rem;
+      font-variation-settings: normal;
+    }
+    /* Printer's ornament: hairline - diamond - hairline */
+    .ornament {
+      display: flex; align-items: center; gap: 0.6rem;
+      width: 200px;
+      color: var(--sage);
+    }
+    .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; }
+    .ornament::before { background: linear-gradient(90deg, transparent, currentColor); }
+    .ornament::after { background: linear-gradient(90deg, currentColor, transparent); }
+    .ornament i { width: 7px; height: 7px; background: var(--orange); transform: rotate(45deg); flex: none; }
+    /* Paper grain over the background (not over photos or cards) */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.09;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    /* ===== end DECORATIONS ===== */
   </style>
 </head>
 <body>
@@ -345,6 +386,7 @@
     <!--
       To edit a piece:
         data-title  name shown on the card and pop-up
+        data-meta   small italic line under the title (instrumentation · year)
         data-video  YouTube video ID; data-start = start time in seconds (optional)
         data-score  PDF for "Download Score" (leave empty for "No score available")
         data-pages  folder of page images + page count, e.g. "scores/strum 52"
@@ -353,7 +395,7 @@
       A piece with no score pages opens as a full-screen video pop-up.
     -->
     <section class="pieces">
-      <div class="piece" data-title="STRUM!" data-video="Q3xx3icxTls" data-start="77"
+      <div class="piece" data-title="STRUM!" data-meta="harp &amp; string quartet · 2024" data-video="Q3xx3icxTls" data-start="77"
            data-score="scores/strum.pdf" data-pages="scores/strum 52">
         <template class="note">
           <p>I wrote STRUM! as a love letter to the contemporary harp and a vision for its 21st-century vocabulary. Each movement draws on a style of string music formative to my life, from heavy metal to Filipino rondalla, and showcases a contemporary harp technique.</p>
@@ -365,14 +407,14 @@
           </ol>
         </template>
       </div>
-      <div class="piece" data-title="+.*~glimmerflecked+.*~" data-video="RMR5whA5ELA" data-start="0"
+      <div class="piece" data-title="+.*~glimmerflecked+.*~" data-meta="solo harp · 2021, rev. 2023" data-video="RMR5whA5ELA" data-start="0"
            data-score="scores/glimmerflecked.pdf" data-pages="scores/glimmerflecked 16">
         <template class="note">
           <p>+.*~glimmerflecked+.*~ is a pair of atmospheres in musical form, connected by a sparkle of light and color. The first movement, <em>stasis in stained glass</em>, imagines a scene frozen in a mosaic window, unmoving but casting tinted glows throughout the air. <em>FIZZ AND FIREWORKS</em> is a contrasting dance, forged in the sweat of a late-night festival. It evokes the blur of neon lights at a party past midnight or the glitter of an exploding firework.</p>
         </template>
       </div>
       <!-- No score: opens as a full-screen video pop-up -->
-      <div class="piece" data-title="Neuron Mirror Neuron" data-video="KmnDjgaz9GM" data-start="0"
+      <div class="piece" data-title="Neuron Mirror Neuron" data-meta="harp &amp; interactive orb · 2024" data-video="KmnDjgaz9GM" data-start="0"
            data-score="" data-pages=""></div>
     </section>
 
@@ -390,8 +432,9 @@
          data-score=""
          data-doc="proposal/project-proposal.pdf"
          data-empty="Score coming soon">
+      <span class="ornament" aria-hidden="true"><i></i></span>
       <button class="btn" type="button">View Proposal</button>
-      <p class="more">Want more? View <a href="https://www.arielsol.com/composer">Ari&rsquo;s Website</a></p>
+      <p class="more">Want more? View <a href="https://www.arielsol.com/composer" target="_blank" rel="noopener">Ari&rsquo;s Website</a></p>
     </div>
   </div>
 
@@ -544,7 +587,8 @@
       return data;
     }
 
-    document.querySelectorAll('.piece').forEach(piece => {
+    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    document.querySelectorAll('.piece').forEach((piece, i) => {
       const data = readData(piece);
       const card = document.createElement('button');
       card.className = 'card';
@@ -554,7 +598,11 @@
           <img src="https://i.ytimg.com/vi/${data.video}/hqdefault.jpg" alt="">
           <span class="play"></span>
         </span>
-        <span class="card-label">${data.title}</span>`;
+        <span class="card-label">
+          <span class="card-num">${ROMAN[i] || i + 1}</span>
+          <span class="card-title">${data.title}</span>
+          ${data.meta ? `<span class="card-meta">${data.meta}</span>` : ''}
+        </span>`;
       card.addEventListener('click', () => openPopup(data));
       const warmThis = () => warmUp(data.video, data.start);
       card.addEventListener('pointerenter', warmThis);
