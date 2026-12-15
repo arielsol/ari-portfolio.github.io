@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- YouTube embeds need the page's address as referrer, or they show Error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Ariel Sol - Portfolio | Cleveland Harp Circle</title>
   <!-- Open connections to YouTube early so pop-up videos start faster -->
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -225,6 +227,9 @@
     .pane-actions { display: flex; justify-content: center; flex: none; }
     .pane-actions:empty { display: none; }
     .pane-actions.bottom { margin-top: auto; }
+    /* Proposal pop-up: center the project-proposal button in the space below the note */
+    dialog[data-mode="audio"] .program-note { flex: 0 1 auto; }
+    dialog[data-mode="audio"] .pane-actions.bottom { flex: 1; align-items: center; margin-top: 0; min-height: 4.5rem; }
     .video { aspect-ratio: 16 / 9; background: #101a15; flex: none; }
     .video iframe { width: 100%; height: 100%; border: 0; display: block; }
     .audio { flex: none; padding: 1.5rem; background: var(--forest); }
@@ -250,8 +255,8 @@
       color: var(--sage);
       margin-bottom: 0.5rem;
     }
-    .program-note p + p, .program-note p + ol { margin-top: 0.6rem; }
-    .program-note ol { padding-left: 1.25rem; }
+    .program-note p + p, .program-note p + ol, .program-note p + ul, .program-note ul + p, .program-note ol + p { margin-top: 0.6rem; }
+    .program-note ol, .program-note ul { padding-left: 1.25rem; margin-top: 0.6rem; }
     .program-note li + li { margin-top: 0.3rem; }
     .program-note strong { color: var(--text); font-weight: 600; }
 
@@ -426,12 +431,22 @@
         data-doc    project proposal document
     -->
     <div class="proposal" id="proposal"
-         data-title="Proposal"
-         data-audio=""
-         data-pages=""
-         data-score=""
+         data-title="Proposal: Pop-Tart Pie Chart"
+         data-audio="proposal/proposal-audio.wav"
+         data-pages="scores/proposal-score 2"
+         data-score="scores/proposal-score.pdf"
          data-doc="proposal/project-proposal.pdf"
          data-empty="Score coming soon">
+      <template class="note">
+        <p>In 1964, Pop-Tarts were invented in Cleveland, Ohio. They released only four flavors: Strawberry, Blueberry, Brown Sugar Cinnamon &amp; Apple-Currant. In <em>Pop-Tart Pie Chart</em>, each of the four harp sections will represent a flavor:</p>
+        <ul>
+          <li><strong>Strawberry:</strong> vibrant, fresh, punchy, accents, melodic</li>
+          <li><strong>Blueberry:</strong> scattered, mellow, abundant, xylophonic sounds, aleatory (easiest)</li>
+          <li><strong>Brown Sugar Cinnamon:</strong> sparkles, bright, sweet, glissandi, bisbigliandi</li>
+          <li><strong>Apple-Currant:</strong> tart, complex, round, ostinato, extended harmonies (advanced)</li>
+        </ul>
+        <p>A pie chart shows one idea divided into slices of data, while this piece shows one ensemble divided into slices of flavor. Like the pastry, the piece will be short and sweet.</p>
+      </template>
       <span class="ornament" aria-hidden="true"><i></i></span>
       <button class="btn" type="button">View Proposal</button>
       <p class="more">Want more? View <a href="https://www.arielsol.com/composer" target="_blank" rel="noopener">Ari&rsquo;s Website</a></p>
@@ -445,7 +460,7 @@
     </div>
     <div class="dialog-body">
       <div class="pane">
-        <div class="video"><iframe id="player-frame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="video"><iframe id="player-frame" title="Video player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="audio" id="audio-wrap">
           <audio id="player-audio" controls preload="metadata"></audio>
           <p class="no-score" id="audio-empty">Audio coming soon</p>
@@ -629,6 +644,7 @@
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     // Stop playback and unload the score when the pop-up closes.
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;   // already reopened (very fast close + reopen)
       warm.pendingPlay = false;
       ytCmd('pauseVideo');   // keep the player loaded so reopening is instant
       audio.pause();
