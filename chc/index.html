@@ -400,10 +400,10 @@
         <template class="note">
           <p>I wrote STRUM! as a love letter to the contemporary harp and a vision for its 21st-century vocabulary. Each movement draws on a style of string music formative to my life, from heavy metal to Filipino rondalla, and showcases a contemporary harp technique.</p>
           <ol>
-            <li><strong>Power Chord</strong> borrows the edge of electric guitar through &ldquo;palm muting&rdquo; techniques.</li>
-            <li><strong>Tahimik</strong> (Tagalog for &ldquo;quiet&rdquo;), named for my mom&rsquo;s writing studio, distills a Filipino rondalla into fluttering bisbigliandi and pizzicato strumming.</li>
-            <li><strong>Summersong</strong> nods to ukulele ballads and the pop of high school car rides.</li>
-            <li><strong>Cadenza &ndash; Finale</strong> remixes canonic harp repertoire (Debussy, Ravel, Salzedo, Scarlatti) with the sounds of the earlier movements.</li>
+            <li><strong>Power Chord</strong> channels rock guitar through &ldquo;palm muting&rdquo; and other percussive techniques.</li>
+            <li><strong>Tahimik</strong> (Tagalog for &ldquo;quiet&rdquo;), named for my mom&rsquo;s writing studio, imitates a Filipino rondalla with bisbigliandi and pizzicato strumming.</li>
+            <li><strong>Summersong</strong> is a nod to ukulele ballads I heard on the radio in high school.</li>
+            <li><strong>Cadenza &ndash; Finale</strong> remixes canonic harp repertoire writing with the fresh sounds of the earlier movements.</li>
           </ol>
         </template>
       </div>
@@ -544,7 +544,7 @@
         view.scrollTop = 0;
       } else {
         view.className = 'score-view empty';
-        view.replaceChildren(message(empty || 'No score available'));
+        view.replaceChildren(message(empty || 'No score'));
       }
       return n > 0;
     }
@@ -608,7 +608,7 @@
       card.addEventListener('pointerenter', warmThis);
       card.addEventListener('focus', warmThis);
       card.addEventListener('touchstart', warmThis, { passive: true });
-      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('No score available'));
+      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('No score'));
     });
 
     const proposal = $('proposal');
