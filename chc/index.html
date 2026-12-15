@@ -31,7 +31,7 @@
     * { box-sizing: border-box; margin: 0; border-radius: 0; }
     html {
       min-height: 100%;
-      background: linear-gradient(180deg, var(--mist) 0%, #f3f1ec 55%, var(--peach) 100%);
+      background: linear-gradient(180deg, #bcd1bb 0%, #c6d8c4 22%, #e4ece1 42%, var(--peach) 60%, var(--peach) 100%);
     }
     body {
       color: var(--text);
@@ -99,7 +99,7 @@
       position: relative;
       flex: 1;
       overflow: hidden;
-      background: var(--card, var(--forest));
+      background: var(--forest);
     }
     .card-media img {
       position: absolute; inset: 0;
@@ -110,7 +110,7 @@
     .card-media::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--card, var(--forest)) 55%, transparent));
+      background: linear-gradient(180deg, transparent 55%, rgba(31, 58, 46, 0.45));
     }
     .card:hover .card-media img { transform: scale(1.04); }
     .play {
@@ -129,13 +129,7 @@
       border-width: 10px 0 10px 16px;
       border-color: transparent transparent transparent #fff;
     }
-    /* Each card gets its own shade of green */
-    .piece:nth-child(1) .card { --card: #1f3a2e; }
-    .piece:nth-child(2) .card { --card: #2a4a3a; }
-    .piece:nth-child(3) .card { --card: #365a47; }
     .card-label {
-      background: var(--card, var(--forest));
-      color: #fff;
       padding: 0.8rem 1.1rem 0.85rem;
       border-top: 3px solid var(--sage);
       font-family: var(--display);
@@ -169,12 +163,15 @@
     .no-score { color: var(--text-soft); font-size: 0.9rem; padding: 0.8rem 0; text-align: center; font-style: italic; }
     .piece > .no-score { border: 1.5px solid transparent; font-size: 0.95rem; }
 
-    .proposal { display: flex; justify-content: center; margin-top: 4rem; }
+    .proposal { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-top: 4rem; }
+    .more { font-style: italic; color: var(--text-soft); font-size: 1rem; }
+    .more a { color: var(--orange-dark); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    .more a:hover, .more a:focus-visible { color: var(--forest); }
     .proposal .btn {
-      padding: 0.5rem 1.4rem;
+      padding: 0.75rem 2.25rem;
       background: var(--orange);
       border-color: var(--orange);
-      font-size: 0.85rem;
+      font-size: 1rem;
     }
     .proposal .btn:hover, .proposal .btn:focus-visible { background: var(--orange-dark); border-color: var(--orange-dark); }
 
@@ -325,13 +322,13 @@
       .page { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
               padding: clamp(1rem, 3.5vh, 2.25rem) 1.5rem clamp(1rem, 3.5vh, 2rem); }
       .hero + .page { padding-top: clamp(1rem, 3.5vh, 2.25rem); }
-      .pieces { flex: 1; min-height: 0; gap: clamp(1rem, 2vw, 2rem); }
+      .pieces { flex: none; gap: clamp(1rem, 2vw, 2rem); }
       .piece { min-height: 0; gap: 0.75rem; }
-      .card { flex: 1; min-height: 0; aspect-ratio: auto; }
+      .card { flex: none; height: clamp(200px, 40vh, 400px); aspect-ratio: auto; }
       .piece > .btn { padding: 0.6rem 1rem; }
       .no-score { padding: 0.6rem 0; }
       .piece > .no-score { border: 1.5px solid transparent; line-height: 1.5; font-size: 0.95rem; }
-      .proposal { margin-top: clamp(1rem, 3.5vh, 2.25rem); }
+      .proposal { flex: 1; min-height: 0; justify-content: center; margin-top: clamp(0.75rem, 2vh, 1.5rem); }
     }
     /* ===== end ONE-SCREEN LAYOUT ===== */
   </style>
@@ -394,6 +391,7 @@
          data-doc="proposal/project-proposal.pdf"
          data-empty="Score coming soon">
       <button class="btn" type="button">View Proposal</button>
+      <p class="more">Want more? View <a href="https://www.arielsol.com/composer">Ari&rsquo;s Website</a></p>
     </div>
   </div>
 
