@@ -87,19 +87,24 @@
     .proposal { display: flex; justify-content: center; margin-top: 3.5rem; }
     .proposal .btn { padding: 1rem 3rem; font-size: 1.05rem; }
 
-    /* Video pop-up */
+    /* Pop-up: video left, score right */
     dialog {
-      width: min(960px, 92vw);
+      width: min(1400px, 95vw);
+      height: min(860px, 92vh);
+      max-width: none; max-height: none;
+      margin: auto;
       padding: 0;
       border: 1px solid #3a3a40;
       border-radius: 10px;
       background: #141417;
       color: inherit;
     }
+    dialog[open] { display: flex; flex-direction: column; }
     dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
     .dialog-head {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+      flex: none;
     }
     .dialog-title { font-size: 1.1rem; font-weight: 400; }
     .close {
@@ -110,9 +115,34 @@
       cursor: pointer;
     }
     .close:hover, .close:focus-visible { background: #2a2a30; outline: none; }
-    .video { aspect-ratio: 16 / 9; background: #000; }
+    .dialog-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      padding: 0 1.25rem 1.25rem;
+    }
+    .pane { display: flex; flex-direction: column; gap: 1rem; min-height: 0; }
+    .pane-actions { display: flex; justify-content: center; flex: none; }
+    .video { aspect-ratio: 16 / 9; background: #000; flex: none; }
     .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .dialog-foot { display: flex; justify-content: center; padding: 1.25rem; }
+    .score-view {
+      flex: 1; min-height: 0;
+      overflow-y: auto;
+      background: #2a2a30;
+      border-radius: 4px;
+      padding: 0.75rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .score-view img { width: 100%; height: auto; display: block; background: #fff; }
+    .score-view.empty { background: #1a1a1e; display: grid; place-items: center; }
+
+    @media (max-width: 900px) {
+      dialog { height: 92vh; }
+      .dialog-body { grid-template-columns: 1fr; overflow-y: auto; }
+      .score-view { flex: none; height: 70vh; }
+    }
 
     @media (max-width: 760px) {
       .pieces { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
@@ -127,13 +157,20 @@
     </header>
 
     <!--
-      To edit a piece: change data-video (YouTube ID), data-start (seconds, optional),
-      data-score (PDF path, or leave empty for "No score available"), and the label text.
+      To edit a piece:
+        data-title  name shown on the card and pop-up
+        data-video  YouTube video ID; data-start = start time in seconds (optional)
+        data-score  PDF for "Download Score" (leave empty for "No score available")
+        data-pages  folder of page images + page count, e.g. "scores/strum 52"
+                    (images are named page-1.png, page-2.png, ...)
     -->
     <section class="pieces">
-      <div class="piece" data-title="Piece 1" data-video="Q3xx3icxTls" data-start="77" data-score="scores/piece-1.pdf"></div>
-      <div class="piece" data-title="Piece 2" data-video="RMR5whA5ELA" data-start="0" data-score="scores/piece-2.pdf"></div>
-      <div class="piece" data-title="Piece 3" data-video="KmnDjgaz9GM" data-start="0" data-score=""></div>
+      <div class="piece" data-title="STRUM!" data-video="Q3xx3icxTls" data-start="77"
+           data-score="scores/strum.pdf" data-pages="scores/strum 52"></div>
+      <div class="piece" data-title="+.*~glimmerflecked+.*~" data-video="RMR5whA5ELA" data-start="0"
+           data-score="scores/glimmerflecked.pdf" data-pages="scores/glimmerflecked 16"></div>
+      <div class="piece" data-title="Piece 3" data-video="KmnDjgaz9GM" data-start="0"
+           data-score="" data-pages=""></div>
     </section>
 
     <div class="proposal">
@@ -144,59 +181,98 @@
   <dialog id="player" aria-labelledby="player-title">
     <div class="dialog-head">
       <h2 class="dialog-title" id="player-title"></h2>
-      <button class="close" id="player-close" aria-label="Close video">&times;</button>
+      <button class="close" id="player-close" aria-label="Close">&times;</button>
     </div>
-    <div class="video"><iframe id="player-frame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="dialog-foot" id="player-foot"></div>
+    <div class="dialog-body">
+      <div class="pane">
+        <div class="video"><iframe id="player-frame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="pane-actions">
+          <a class="btn" id="youtube-link" target="_blank" rel="noopener">View on YouTube</a>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="score-view" id="score-view"></div>
+        <div class="pane-actions" id="score-actions"></div>
+      </div>
+    </div>
   </dialog>
 
   <script>
     const dialog = document.getElementById('player');
     const frame = document.getElementById('player-frame');
     const titleEl = document.getElementById('player-title');
-    const foot = document.getElementById('player-foot');
+    const ytLink = document.getElementById('youtube-link');
+    const scoreView = document.getElementById('score-view');
+    const scoreActions = document.getElementById('score-actions');
 
-    function scoreEl(score) {
-      if (score) {
-        const a = document.createElement('a');
-        a.className = 'btn';
-        a.href = score;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = 'Click to View Score';
-        return a;
-      }
+    function noScore() {
       const p = document.createElement('p');
       p.className = 'no-score';
       p.textContent = 'No score available';
       return p;
     }
 
+    function linkBtn(href, label) {
+      const a = document.createElement('a');
+      a.className = 'btn';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = label;
+      return a;
+    }
+
+    function openPiece({ title, video, start, score, pages }) {
+      const t = Number(start) || 0;
+      titleEl.textContent = title;
+      frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${t}`;
+      ytLink.href = `https://www.youtube.com/watch?v=${video}${t ? `&t=${t}s` : ''}`;
+
+      const [dir, count] = (pages || '').split(' ');
+      if (dir && Number(count) > 0) {
+        scoreView.className = 'score-view';
+        const imgs = [];
+        for (let i = 1; i <= Number(count); i++) {
+          const img = document.createElement('img');
+          img.src = `${dir}/page-${i}.png`;
+          img.alt = `${title} score, page ${i}`;
+          img.loading = 'lazy';
+          img.width = 1600; img.height = 2071;
+          imgs.push(img);
+        }
+        scoreView.replaceChildren(...imgs);
+        scoreView.scrollTop = 0;
+      } else {
+        scoreView.className = 'score-view empty';
+        scoreView.replaceChildren(noScore());
+      }
+      scoreActions.replaceChildren(score ? linkBtn(score, 'Download Score') : '');
+      dialog.showModal();
+    }
+
     document.querySelectorAll('.piece').forEach(piece => {
-      const { title, video, start, score } = piece.dataset;
+      const data = { ...piece.dataset };
 
       const card = document.createElement('button');
       card.className = 'card';
-      card.setAttribute('aria-label', `Play ${title}`);
+      card.setAttribute('aria-label', `Open ${data.title}`);
       card.innerHTML = `
-        <img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="">
+        <img src="https://i.ytimg.com/vi/${data.video}/hqdefault.jpg" alt="">
         <span class="play"></span>
-        <span class="card-label">${title}</span>`;
-      card.addEventListener('click', () => {
-        titleEl.textContent = title;
-        frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${start || 0}`;
-        foot.replaceChildren(scoreEl(score));
-        dialog.showModal();
-      });
+        <span class="card-label">${data.title}</span>`;
+      card.addEventListener('click', () => openPiece(data));
 
-      piece.append(card, scoreEl(score));
+      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : noScore());
     });
 
     document.getElementById('player-close').addEventListener('click', () => dialog.close());
     // Click outside the pop-up closes it (Esc also works by default).
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-    // Stop the video when the pop-up closes.
-    dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
+    // Stop the video and unload the score when the pop-up closes.
+    dialog.addEventListener('close', () => {
+      frame.src = 'about:blank';
+      scoreView.replaceChildren();
+    });
   </script>
 </body>
 </html>
