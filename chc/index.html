@@ -3,31 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CHC</title>
+  <title>Ariel Sol - Portfolio | Cleveland Harp Circle</title>
   <style>
     * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
     body {
-      display: grid;
-      place-items: center;
       background: #0e0e10;
       color: #f2f2f2;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-align: center;
+      line-height: 1.4;
     }
-    h1 {
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      margin-bottom: 1rem;
+    .page { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    header { margin-bottom: 2.5rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 300; letter-spacing: 0.02em; }
+    .subtitle { font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: #b4b4ba; margin-top: 0.4rem; }
+
+    .pieces {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
     }
-    p { color: #9a9aa0; }
+    .piece { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+
+    .card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 0;
+      border: 1px solid #3a3a40;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a1a1e;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.75;
+      transition: opacity 0.2s, transform 0.3s;
+    }
+    .card:hover img, .card:focus-visible img { opacity: 1; transform: scale(1.03); }
+    .card:focus-visible { outline: 2px solid #f2f2f2; outline-offset: 3px; }
+    .play {
+      position: absolute; top: 50%; left: 50%;
+      width: 64px; height: 64px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      display: grid; place-items: center;
+    }
+    .play::after {
+      content: "";
+      margin-left: 5px;
+      border-style: solid;
+      border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent #fff;
+    }
+    .card-label {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      font-size: 1.1rem;
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border: 1px solid #f2f2f2;
+      border-radius: 6px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover, .btn:focus-visible { background: #f2f2f2; color: #0e0e10; outline: none; }
+    .no-score { color: #8a8a90; font-size: 0.95rem; padding: 0.75rem 0; }
+
+    .proposal { display: flex; justify-content: center; margin-top: 3.5rem; }
+    .proposal .btn { padding: 1rem 3rem; font-size: 1.05rem; }
+
+    /* Video pop-up */
+    dialog {
+      width: min(960px, 92vw);
+      padding: 0;
+      border: 1px solid #3a3a40;
+      border-radius: 10px;
+      background: #141417;
+      color: inherit;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+    .dialog-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    }
+    .dialog-title { font-size: 1.1rem; font-weight: 400; }
+    .close {
+      width: 40px; height: 40px;
+      border: none; border-radius: 6px;
+      background: none; color: inherit;
+      font-size: 1.75rem; line-height: 1;
+      cursor: pointer;
+    }
+    .close:hover, .close:focus-visible { background: #2a2a30; outline: none; }
+    .video { aspect-ratio: 16 / 9; background: #000; }
+    .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .dialog-foot { display: flex; justify-content: center; padding: 1.25rem; }
+
+    @media (max-width: 760px) {
+      .pieces { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>CHC</h1>
-    <p>Coming soon.</p>
-  </main>
+  <div class="page">
+    <header>
+      <h1>Ariel Sol - Portfolio</h1>
+      <p class="subtitle">Harp Compositions for the Cleveland Harp Circle</p>
+    </header>
+
+    <!--
+      To edit a piece: change data-video (YouTube ID), data-start (seconds, optional),
+      data-score (PDF path, or leave empty for "No score available"), and the label text.
+    -->
+    <section class="pieces">
+      <div class="piece" data-title="Piece 1" data-video="Q3xx3icxTls" data-start="77" data-score="scores/piece-1.pdf"></div>
+      <div class="piece" data-title="Piece 2" data-video="RMR5whA5ELA" data-start="0" data-score="scores/piece-2.pdf"></div>
+      <div class="piece" data-title="Piece 3" data-video="KmnDjgaz9GM" data-start="0" data-score=""></div>
+    </section>
+
+    <div class="proposal">
+      <a class="btn" href="scores/proposal.pdf" target="_blank" rel="noopener">Click to View Proposal Score</a>
+    </div>
+  </div>
+
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="player-title"></h2>
+      <button class="close" id="player-close" aria-label="Close video">&times;</button>
+    </div>
+    <div class="video"><iframe id="player-frame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="dialog-foot" id="player-foot"></div>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('player');
+    const frame = document.getElementById('player-frame');
+    const titleEl = document.getElementById('player-title');
+    const foot = document.getElementById('player-foot');
+
+    function scoreEl(score) {
+      if (score) {
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.href = score;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Click to View Score';
+        return a;
+      }
+      const p = document.createElement('p');
+      p.className = 'no-score';
+      p.textContent = 'No score available';
+      return p;
+    }
+
+    document.querySelectorAll('.piece').forEach(piece => {
+      const { title, video, start, score } = piece.dataset;
+
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.setAttribute('aria-label', `Play ${title}`);
+      card.innerHTML = `
+        <img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="">
+        <span class="play"></span>
+        <span class="card-label">${title}</span>`;
+      card.addEventListener('click', () => {
+        titleEl.textContent = title;
+        frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${start || 0}`;
+        foot.replaceChildren(scoreEl(score));
+        dialog.showModal();
+      });
+
+      piece.append(card, scoreEl(score));
+    });
+
+    document.getElementById('player-close').addEventListener('click', () => dialog.close());
+    // Click outside the pop-up closes it (Esc also works by default).
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    // Stop the video when the pop-up closes.
+    dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
+  </script>
 </body>
 </html>
