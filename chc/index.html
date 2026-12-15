@@ -125,6 +125,40 @@
     }
     .pane { display: flex; flex-direction: column; gap: 1rem; min-height: 0; }
     .pane-actions { display: flex; justify-content: center; flex: none; }
+    .program-note {
+      flex: 1; min-height: 0;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #c8c8ce;
+    }
+    .program-note:empty { display: none; }
+    .program-note h3 {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: #8a8a90;
+      margin-bottom: 0.5rem;
+    }
+    .program-note p + p, .program-note p + ol { margin-top: 0.6rem; }
+    .program-note ol { padding-left: 1.25rem; }
+    .program-note li + li { margin-top: 0.3rem; }
+    .program-note strong { color: #f2f2f2; font-weight: 600; }
+
+    .audio { flex: none; padding: 1.25rem; background: #1a1a1e; border-radius: 4px; }
+    .audio audio { width: 100%; display: block; }
+    .audio .no-score { text-align: center; padding: 0; }
+    .audio [hidden] { display: none; }
+    dialog[data-mode="audio"] .video, dialog[data-mode="video"] .audio { display: none; }
+    .pane-actions:empty { display: none; }
+    .pane-actions.bottom { margin-top: auto; }
+
+    /* Full-screen mode (pieces with no score) */
+    dialog.full { width: 100vw; height: 100vh; border: none; border-radius: 0; }
+    dialog.full .dialog-body { grid-template-columns: 1fr; }
+    dialog.full .score-pane, dialog.full .program-note { display: none; }
+    dialog.full .pane { justify-content: center; align-items: center; }
+    dialog.full .video { width: min(100%, calc((100vh - 170px) * 16 / 9)); }
     .video { aspect-ratio: 16 / 9; background: #000; flex: none; }
     .video iframe { width: 100%; height: 100%; border: 0; display: block; }
     .score-view {
@@ -142,6 +176,7 @@
       dialog { height: 92vh; }
       .dialog-body { grid-template-columns: 1fr; overflow-y: auto; }
       .score-view { flex: none; height: 70vh; }
+      .program-note { flex: none; overflow: visible; }
     }
 
     @media (max-width: 760px) {
@@ -163,18 +198,48 @@
         data-score  PDF for "Download Score" (leave empty for "No score available")
         data-pages  folder of page images + page count, e.g. "scores/strum 52"
                     (images are named page-1.png, page-2.png, ...)
+        <template class="note">  program note shown under the video (optional)
+      A piece with no score pages opens as a full-screen video pop-up.
     -->
     <section class="pieces">
       <div class="piece" data-title="STRUM!" data-video="Q3xx3icxTls" data-start="77"
-           data-score="scores/strum.pdf" data-pages="scores/strum 52"></div>
+           data-score="scores/strum.pdf" data-pages="scores/strum 52">
+        <template class="note">
+          <p>I wrote STRUM! as a love letter to the contemporary harp and a vision for its 21st-century vocabulary. Each movement draws on a style of string music formative to my life, from heavy metal to Filipino rondalla, and showcases a contemporary harp technique.</p>
+          <ol>
+            <li><strong>Power Chord</strong> borrows the edge of electric guitar through &ldquo;palm muting&rdquo; techniques.</li>
+            <li><strong>Tahimik</strong> (Tagalog for &ldquo;quiet&rdquo;), named for my mom&rsquo;s writing studio, distills a Filipino rondalla into fluttering bisbigliandi and pizzicato strumming.</li>
+            <li><strong>Summersong</strong> nods to ukulele ballads and the pop of high school car rides.</li>
+            <li><strong>Cadenza &ndash; Finale</strong> remixes canonic harp repertoire (Debussy, Ravel, Salzedo, Scarlatti) with the sounds of the earlier movements.</li>
+          </ol>
+        </template>
+      </div>
       <div class="piece" data-title="+.*~glimmerflecked+.*~" data-video="RMR5whA5ELA" data-start="0"
-           data-score="scores/glimmerflecked.pdf" data-pages="scores/glimmerflecked 16"></div>
-      <div class="piece" data-title="Piece 3" data-video="KmnDjgaz9GM" data-start="0"
+           data-score="scores/glimmerflecked.pdf" data-pages="scores/glimmerflecked 16">
+        <template class="note">
+          <p>+.*~glimmerflecked+.*~ is a pair of atmospheres in musical form, connected by a sparkle of light and color. The first movement, <em>stasis in stained glass</em>, imagines a scene frozen in a mosaic window, unmoving but casting tinted glows throughout the air. <em>FIZZ AND FIREWORKS</em> is a contrasting dance, forged in the sweat of a late-night festival. It evokes the blur of neon lights at a party past midnight or the glitter of an exploding firework.</p>
+        </template>
+      </div>
+      <!-- No score: opens as a full-screen video pop-up -->
+      <div class="piece" data-title="Neuron Mirror Neuron" data-video="KmnDjgaz9GM" data-start="0"
            data-score="" data-pages=""></div>
     </section>
 
-    <div class="proposal">
-      <a class="btn" href="scores/proposal.pdf" target="_blank" rel="noopener">Click to View Proposal Score</a>
+    <!--
+      Proposal pop-up:
+        data-audio  audio file (leave empty until ready)
+        data-pages  proposal score page images + count, e.g. "proposal/score 12"
+        data-score  proposal score PDF for "Download Score" (optional)
+        data-doc    project proposal document
+    -->
+    <div class="proposal" id="proposal"
+         data-title="Proposal"
+         data-audio=""
+         data-pages=""
+         data-score=""
+         data-doc="proposal/project-proposal.pdf"
+         data-empty="Score coming soon">
+      <button class="btn" type="button">Click to View Proposal</button>
     </div>
   </div>
 
@@ -186,11 +251,15 @@
     <div class="dialog-body">
       <div class="pane">
         <div class="video"><iframe id="player-frame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <div class="pane-actions">
-          <a class="btn" id="youtube-link" target="_blank" rel="noopener">View on YouTube</a>
+        <div class="audio" id="audio-wrap">
+          <audio id="player-audio" controls preload="metadata"></audio>
+          <p class="no-score" id="audio-empty">Audio coming soon</p>
         </div>
+        <div class="pane-actions" id="media-actions"></div>
+        <div class="program-note" id="program-note"></div>
+        <div class="pane-actions bottom" id="doc-actions"></div>
       </div>
-      <div class="pane">
+      <div class="pane score-pane">
         <div class="score-view" id="score-view"></div>
         <div class="pane-actions" id="score-actions"></div>
       </div>
@@ -198,17 +267,15 @@
   </dialog>
 
   <script>
-    const dialog = document.getElementById('player');
-    const frame = document.getElementById('player-frame');
-    const titleEl = document.getElementById('player-title');
-    const ytLink = document.getElementById('youtube-link');
-    const scoreView = document.getElementById('score-view');
-    const scoreActions = document.getElementById('score-actions');
+    const $ = id => document.getElementById(id);
+    const dialog = $('player');
+    const frame = $('player-frame');
+    const audio = $('player-audio');
 
-    function noScore() {
+    function message(text) {
       const p = document.createElement('p');
       p.className = 'no-score';
-      p.textContent = 'No score available';
+      p.textContent = text;
       return p;
     }
 
@@ -222,17 +289,14 @@
       return a;
     }
 
-    function openPiece({ title, video, start, score, pages }) {
-      const t = Number(start) || 0;
-      titleEl.textContent = title;
-      frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${t}`;
-      ytLink.href = `https://www.youtube.com/watch?v=${video}${t ? `&t=${t}s` : ''}`;
-
+    function renderScore({ title, pages, empty }) {
+      const view = $('score-view');
       const [dir, count] = (pages || '').split(' ');
-      if (dir && Number(count) > 0) {
-        scoreView.className = 'score-view';
+      const n = Number(count) || 0;
+      if (dir && n > 0) {
+        view.className = 'score-view';
         const imgs = [];
-        for (let i = 1; i <= Number(count); i++) {
+        for (let i = 1; i <= n; i++) {
           const img = document.createElement('img');
           img.src = `${dir}/page-${i}.png`;
           img.alt = `${title} score, page ${i}`;
@@ -240,19 +304,55 @@
           img.width = 1600; img.height = 2071;
           imgs.push(img);
         }
-        scoreView.replaceChildren(...imgs);
-        scoreView.scrollTop = 0;
+        view.replaceChildren(...imgs);
+        view.scrollTop = 0;
       } else {
-        scoreView.className = 'score-view empty';
-        scoreView.replaceChildren(noScore());
+        view.className = 'score-view empty';
+        view.replaceChildren(message(empty || 'No score available'));
       }
-      scoreActions.replaceChildren(score ? linkBtn(score, 'Download Score') : '');
+      return n > 0;
+    }
+
+    // data: title, video/start (YouTube) or audio, score, pages, note, doc, empty
+    function openPopup(data) {
+      const { title, video, start, audio: audioSrc, score, note, doc } = data;
+      $('player-title').textContent = title;
+      const isVideo = !!video;
+      dialog.dataset.mode = isVideo ? 'video' : 'audio';
+
+      if (isVideo) {
+        const t = Number(start) || 0;
+        frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${t}`;
+        $('media-actions').replaceChildren(
+          linkBtn(`https://www.youtube.com/watch?v=${video}${t ? `&t=${t}s` : ''}`, 'View on YouTube'));
+      } else {
+        $('media-actions').replaceChildren();
+        audio.hidden = !audioSrc;
+        $('audio-empty').hidden = !!audioSrc;
+        if (audioSrc) audio.src = audioSrc;
+      }
+
+      const noteEl = $('program-note');
+      noteEl.innerHTML = note ? `<h3>Program Note</h3>${note}` : '';
+      noteEl.scrollTop = 0;
+      $('doc-actions').replaceChildren(...(doc ? [linkBtn(doc, 'View Project Proposal')] : []));
+
+      const hasScore = renderScore(data);
+      $('score-actions').replaceChildren(...(score ? [linkBtn(score, 'Download Score')] : []));
+      // A video with no score gets the whole screen.
+      dialog.classList.toggle('full', isVideo && !hasScore);
       dialog.showModal();
     }
 
-    document.querySelectorAll('.piece').forEach(piece => {
-      const data = { ...piece.dataset };
+    function readData(el) {
+      const data = { ...el.dataset };
+      const tpl = el.querySelector('template.note');
+      if (tpl) data.note = tpl.innerHTML.trim();
+      return data;
+    }
 
+    document.querySelectorAll('.piece').forEach(piece => {
+      const data = readData(piece);
       const card = document.createElement('button');
       card.className = 'card';
       card.setAttribute('aria-label', `Open ${data.title}`);
@@ -260,18 +360,23 @@
         <img src="https://i.ytimg.com/vi/${data.video}/hqdefault.jpg" alt="">
         <span class="play"></span>
         <span class="card-label">${data.title}</span>`;
-      card.addEventListener('click', () => openPiece(data));
-
-      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : noScore());
+      card.addEventListener('click', () => openPopup(data));
+      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('No score available'));
     });
 
-    document.getElementById('player-close').addEventListener('click', () => dialog.close());
+    const proposal = $('proposal');
+    proposal.querySelector('button').addEventListener('click', () => openPopup(readData(proposal)));
+
+    $('player-close').addEventListener('click', () => dialog.close());
     // Click outside the pop-up closes it (Esc also works by default).
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-    // Stop the video and unload the score when the pop-up closes.
+    // Stop playback and unload the score when the pop-up closes.
     dialog.addEventListener('close', () => {
       frame.src = 'about:blank';
-      scoreView.replaceChildren();
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      $('score-view').replaceChildren();
     });
   </script>
 </body>
