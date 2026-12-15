@@ -544,7 +544,7 @@
         view.scrollTop = 0;
       } else {
         view.className = 'score-view empty';
-        view.replaceChildren(message(empty || 'No score'));
+        view.replaceChildren(message(empty || 'No score available'));
       }
       return n > 0;
     }
@@ -608,7 +608,7 @@
       card.addEventListener('pointerenter', warmThis);
       card.addEventListener('focus', warmThis);
       card.addEventListener('touchstart', warmThis, { passive: true });
-      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('No score'));
+      piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('Fully improvised score'));
     });
 
     const proposal = $('proposal');
