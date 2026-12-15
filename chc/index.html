@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ariel Sol - Portfolio | Cleveland Harp Circle</title>
+  <!-- Open connections to YouTube early so pop-up videos start faster -->
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
       --forest: #1f3a2e;
@@ -21,8 +25,8 @@
       --text-soft: #5a6d61;
       --line: #d6e0d7;
       --shadow: 0 12px 32px rgba(31, 58, 46, 0.12);
-      --display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --display: "Fraunces", "Georgia", "Times New Roman", serif;
+      --body: "Newsreader", "Georgia", "Times New Roman", serif;
     }
     * { box-sizing: border-box; margin: 0; border-radius: 0; }
     html {
@@ -41,22 +45,24 @@
     header { margin-bottom: 0; }
     h1 {
       font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
       line-height: 1.05;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
       color: var(--forest);
     }
     .subtitle {
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      font-style: italic;
       color: var(--text-soft);
-      margin-top: 0.6rem;
+      margin-top: 0.35rem;
     }
     .hero-inner::after {
       content: "";
       display: block;
-      width: 64px; height: 3px;
-      margin-top: 1.5rem;
+      width: 56px; height: 2px;
+      margin-top: 0.9rem;
       background: var(--orange);
     }
 
@@ -93,7 +99,7 @@
       position: relative;
       flex: 1;
       overflow: hidden;
-      background: var(--forest);
+      background: var(--card, var(--forest));
     }
     .card-media img {
       position: absolute; inset: 0;
@@ -104,7 +110,7 @@
     .card-media::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(31, 58, 46, 0.45));
+      background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--card, var(--forest)) 55%, transparent));
     }
     .card:hover .card-media img { transform: scale(1.04); }
     .play {
@@ -123,14 +129,20 @@
       border-width: 10px 0 10px 16px;
       border-color: transparent transparent transparent #fff;
     }
+    /* Each card gets its own shade of green */
+    .piece:nth-child(1) .card { --card: #1f3a2e; }
+    .piece:nth-child(2) .card { --card: #2a4a3a; }
+    .piece:nth-child(3) .card { --card: #365a47; }
     .card-label {
-      padding: 1.1rem 1.25rem 1.2rem;
+      background: var(--card, var(--forest));
+      color: #fff;
+      padding: 0.8rem 1.1rem 0.85rem;
       border-top: 3px solid var(--sage);
       font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 1.7vw, 1.4rem);
       line-height: 1.15;
-      letter-spacing: -0.01em;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
       overflow-wrap: anywhere;
     }
 
@@ -142,9 +154,10 @@
       background: var(--forest);
       color: #fff;
       font-family: var(--body);
-      font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
@@ -153,18 +166,15 @@
     .btn:hover, .btn:focus-visible { background: var(--orange); border-color: var(--orange); outline: none; }
     .piece > .btn { align-self: stretch; background: transparent; color: var(--forest); }
     .piece > .btn:hover, .piece > .btn:focus-visible { background: var(--forest); color: #fff; border-color: var(--forest); }
-    .no-score { color: var(--text-soft); font-size: 0.9rem; padding: 0.8rem 0; text-align: center; }
+    .no-score { color: var(--text-soft); font-size: 0.9rem; padding: 0.8rem 0; text-align: center; font-style: italic; }
+    .piece > .no-score { border: 1.5px solid transparent; font-size: 0.95rem; }
 
     .proposal { display: flex; justify-content: center; margin-top: 4rem; }
     .proposal .btn {
-      padding: 1.1rem 3rem;
+      padding: 0.5rem 1.4rem;
       background: var(--orange);
       border-color: var(--orange);
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
     }
     .proposal .btn:hover, .proposal .btn:focus-visible { background: var(--orange-dark); border-color: var(--orange-dark); }
 
@@ -282,9 +292,9 @@
     /* ===== HERO PHOTO (to remove: delete this block and the <header class="hero"> wrapper) ===== */
     .hero {
       position: relative;
-      min-height: clamp(280px, 28vw, 400px);
+      min-height: clamp(150px, 22vh, 230px);
       display: flex; align-items: flex-end;
-      background: #1f3a2e url("img/hero.webp") 75% 20% / cover no-repeat;
+      background: #1f3a2e url("img/hero.webp") 75% 17% / cover no-repeat;
       color: #fff;
     }
     .hero::before {
@@ -298,7 +308,7 @@
       position: relative;
       width: 100%; max-width: 1200px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 2.5rem;
+      padding: 1.5rem 1.5rem 1.4rem;
     }
     .hero h1 { color: #fff; }
     .hero .subtitle { color: rgba(255, 255, 255, 0.85); }
@@ -308,13 +318,29 @@
       .hero::before { background: linear-gradient(0deg, rgba(20, 40, 31, 0.92) 0%, rgba(20, 40, 31, 0.55) 45%, rgba(20, 40, 31, 0.1) 80%); }
     }
     /* ===== end HERO PHOTO ===== */
+    /* ===== ONE-SCREEN LAYOUT (desktop/tablet): everything fits in the window ===== */
+    @media (min-width: 761px) and (min-height: 560px) {
+      body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+      .hero { flex: none; }
+      .page { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
+              padding: clamp(1rem, 3.5vh, 2.25rem) 1.5rem clamp(1rem, 3.5vh, 2rem); }
+      .hero + .page { padding-top: clamp(1rem, 3.5vh, 2.25rem); }
+      .pieces { flex: 1; min-height: 0; gap: clamp(1rem, 2vw, 2rem); }
+      .piece { min-height: 0; gap: 0.75rem; }
+      .card { flex: 1; min-height: 0; aspect-ratio: auto; }
+      .piece > .btn { padding: 0.6rem 1rem; }
+      .no-score { padding: 0.6rem 0; }
+      .piece > .no-score { border: 1.5px solid transparent; line-height: 1.5; font-size: 0.95rem; }
+      .proposal { margin-top: clamp(1rem, 3.5vh, 2.25rem); }
+    }
+    /* ===== end ONE-SCREEN LAYOUT ===== */
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
       <h1>Ariel Sol - Portfolio</h1>
-      <p class="subtitle">Harp Compositions for the Cleveland Harp Circle</p>
+      <p class="subtitle">for the Cleveland Harp Circle</p>
     </div>
   </header>
   <div class="page">
@@ -367,7 +393,7 @@
          data-score=""
          data-doc="proposal/project-proposal.pdf"
          data-empty="Score coming soon">
-      <button class="btn" type="button">Click to View Proposal</button>
+      <button class="btn" type="button">View Proposal</button>
     </div>
   </div>
 
@@ -399,6 +425,47 @@
     const dialog = $('player');
     const frame = $('player-frame');
     const audio = $('player-audio');
+
+    // ---- Video warm-up: load the player before it's opened ----
+    // Hovering (or touching) a card loads that video's player in the background, paused.
+    // Clicking then just tells the already-loaded player to play.
+    const YT = 'https://www.youtube-nocookie.com';
+    let warm = { video: null, ready: false, pendingPlay: false };
+
+    function embedUrl(video, t, autoplay) {
+      return `${YT}/embed/${video}?enablejsapi=1&rel=0&playsinline=1&start=${t}` +
+             (autoplay ? '&autoplay=1' : '') + `&origin=${encodeURIComponent(location.origin)}`;
+    }
+    function ytCmd(func, args = []) {
+      frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YT);
+    }
+    function warmUp(video, start) {
+      if (!video || warm.video === video || dialog.open) return;
+      warm = { video, ready: false, pendingPlay: false };
+      frame.src = embedUrl(video, Number(start) || 0, false);
+    }
+    frame.addEventListener('load', () => {
+      if (!warm.video) return;
+      // Ask the player to report back when it's ready for commands.
+      frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT);
+    });
+    window.addEventListener('message', e => {
+      if (e.origin !== YT || !warm.video) return;
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (!warm.ready && ['onReady', 'initialDelivery', 'infoDelivery'].includes(d.event)) {
+        warm.ready = true;
+        if (warm.pendingPlay) { warm.pendingPlay = false; ytCmd('playVideo'); }
+      }
+    });
+    function playVideo(video, t) {
+      if (warm.video === video) {
+        if (warm.ready) { ytCmd('seekTo', [t, true]); ytCmd('playVideo'); }
+        else warm.pendingPlay = true;          // still loading: play as soon as it's ready
+      } else {
+        warm = { video, ready: false, pendingPlay: true };
+        frame.src = embedUrl(video, t, true);  // not warmed: load and autoplay
+      }
+    }
 
     function message(text) {
       const p = document.createElement('p');
@@ -450,7 +517,7 @@
 
       if (isVideo) {
         const t = Number(start) || 0;
-        frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&start=${t}`;
+        playVideo(video, t);
         $('media-actions').replaceChildren(
           linkBtn(`https://www.youtube.com/watch?v=${video}${t ? `&t=${t}s` : ''}`, 'View on YouTube'));
       } else {
@@ -491,18 +558,33 @@
         </span>
         <span class="card-label">${data.title}</span>`;
       card.addEventListener('click', () => openPopup(data));
+      const warmThis = () => warmUp(data.video, data.start);
+      card.addEventListener('pointerenter', warmThis);
+      card.addEventListener('focus', warmThis);
+      card.addEventListener('touchstart', warmThis, { passive: true });
       piece.append(card, data.score ? linkBtn(data.score, 'Click to View Score') : message('No score available'));
     });
 
     const proposal = $('proposal');
     proposal.querySelector('button').addEventListener('click', () => openPopup(readData(proposal)));
 
+    // On desktop, once the page is idle, quietly load the first video's player.
+    // This also caches YouTube's player code, so the other videos open faster too.
+    const canHover = matchMedia('(hover: hover)').matches;
+    const saveData = navigator.connection?.saveData;
+    if (canHover && !saveData) {
+      const first = document.querySelector('.piece');
+      const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1500));
+      window.addEventListener('load', () => idle(() => warmUp(first.dataset.video, first.dataset.start)));
+    }
+
     $('player-close').addEventListener('click', () => dialog.close());
     // Click outside the pop-up closes it (Esc also works by default).
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     // Stop playback and unload the score when the pop-up closes.
     dialog.addEventListener('close', () => {
-      frame.src = 'about:blank';
+      warm.pendingPlay = false;
+      ytCmd('pauseVideo');   // keep the player loaded so reopening is instant
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
